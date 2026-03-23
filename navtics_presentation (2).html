@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navtics — Global Forecasting Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+/* ═══ NUCLEAR WHITE TEXT FIX — EVERY WORD IN EVERY SLIDE ═══ */
+.slide, .slide * {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+/* Only these specific colored elements get their own color back */
+.slide .eyebrow { color: var(--accent2) !important; }
+.slide .slide-title em { color: var(--accent2) !important; }
+.slide .cwin { color: #00FF9F !important; }
+.slide .cno  { color: #FF8FA3 !important; }
+.slide .cpart { color: #FFD080 !important; }
+.slide .tag-green { color: #00FF9F !important; }
+.slide .tag-red   { color: #FF8FA3 !important; }
+.slide .tag-amber { color: #FFD080 !important; }
+.slide .tag-blue  { color: #7AC4FF !important; }
+.slide .tag-teal  { color: #00F0D4 !important; }
+.slide .tag-accent { color: var(--accent3) !important; }
+.slide .sig-red   { color: var(--red) !important; }
+.slide .sig-amber { color: var(--amber) !important; }
+.slide .sig-green { color: var(--green) !important; }
+.slide .sig-blue  { color: var(--blue) !important; }
+.slide .ch-title  { color: inherit !important; }
+.slide .ch-stat   { color: inherit !important; }
+.slide .ch-num    { color: inherit !important; }
+.slide .p-role    { color: inherit !important; }
+.slide .mstat-val { color: inherit !important; }
+.slide .region-market { color: var(--accent2) !important; }
+.slide .flow-num  { color: var(--accent) !important; }
+.slide .alert-time { color: inherit !important; }
+.slide #s7 .alert:nth-child(1) .alert-time { color: var(--red) !important; }
+.slide #s7 .alert:nth-child(2) .alert-time { color: var(--amber) !important; }
+.slide #s7 .alert:nth-child(3) .alert-time { color: var(--blue) !important; }
+.slide #s7 .alert:nth-child(4) .alert-time { color: var(--green) !important; }
+.slide .navtics-th { color: var(--accent2) !important; }
+.slide .score-val  { color: inherit !important; }
+.slide .hstat-val  { color: inherit !important; }
+.slide .stat-big   { color: inherit !important; }
+.slide .logo-mark  { -webkit-text-fill-color: transparent !important; }
+.slide .gc-num     { color: rgba(255,255,255,0.06) !important; }
+.slide .flow-num   { font-weight: 700 !important; }
+
+/* Nav elements - keep subtle */
+.nav-btn { color: #AAAACC !important; }
+.slide-counter { color: #AAAACC !important; }
+.scroll-pip { color: #AAAACC !important; }
+.key { color: #AAAACC !important; }
+.key-hint { color: #AAAACC !important; }
+/* ═══════════════════════════════════════════════════════════ */
+
+
+
+/* ═══════════════════════════════════════════════════════
+   BOLD + READABLE TEXT — ALL DESCRIPTION/BODY TEXT
+═══════════════════════════════════════════════════════ */
+
+/* Every descriptive paragraph, list item, sub text = bold + bigger */
+.slide p,
+.slide li,
+.slide .prob-desc,
+.slide .ch-sub,
+.slide .flow-desc,
+.slide .out-desc,
+.slide .alert-desc,
+.slide .ci-src-desc,
+.slide .elasticity-note,
+.slide .gc-desc,
+.slide .close-desc,
+.slide .close-bottom,
+.slide .tagline,
+.slide .pill-sub,
+.slide .region-desc,
+.slide .mstat-lbl,
+.slide .p-items li,
+.slide .step-desc,
+.slide .intro-left p,
+.slide .hero-desc,
+.slide .section-desc,
+.slide .gap-desc,
+.slide .prob-card .prob-desc,
+.slide .ch-card .ch-sub,
+.slide .flow-card .flow-desc,
+.slide .out-card .out-desc {
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  color: #FFFFFF !important;
+  line-height: 1.7 !important;
+}
+
+/* Slightly bigger for hero/intro paragraphs */
+.slide .tagline,
+.slide .close-desc,
+.slide #s3 .intro-left p {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.8 !important;
+}
+
+/* Sub-labels under titles */
+.slide .pill-sub,
+.slide .stat-sm,
+.slide .stat-lbl,
+.slide .cs-lbl,
+.slide .hstat-lbl {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+}
+
+/* Card titles */
+.slide .prob-title,
+.slide .flow-title,
+.slide .out-title,
+.slide .module-title,
+.slide .ci-src-title,
+.slide .gc-title,
+.slide .step-title,
+.slide .region-name,
+.slide .alert-title,
+.slide .pill-title {
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  color: #FFFFFF !important;
+}
+
+/* Table body text */
+.slide .cmp-table td {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+.slide .cmp-table td:first-child {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+}
+.slide .cmp-table th {
+  font-size: 12px !important;
+  font-weight: 800 !important;
+}
+
+/* SKU table rows */
+.slide .sku-row {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+/* Persona list items */
+#s8 .p-items li {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  line-height: 1.7 !important;
+}
+
+/* Region description */
+#s5 .region-desc {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+/* Elasticity note */
+#s9 .elasticity-note {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+/* Market stat label */
+#s5 .mstat-lbl {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+/* GTM path text */
+#s5 .market-desc,
+#s5 [style*="font-size:13px"],
+#s5 [style*="font-size: 13px"] {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+/* Alert description text */
+#s7 .alert-desc {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.6 !important;
+}
+
+/* CI source description */
+#s7 .ci-src-desc {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+/* Gap card description */
+#s10 .gc-desc {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+/* Closing bottom text */
+#s12 .close-bottom {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+}
+
+/* Who pills in gap cards */
+#s10 .gc-who-pill {
+  font-size: 11px !important;
+  font-weight: 800 !important;
+}
+
+/* Channel sub in slide 4 */
+#s4 .ch-sub {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+/* Stat strip small text */
+#s2 .stat-sm {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+}
+
+/* Problem card desc */
+#s2 .prob-desc {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+/* Intro pill sub */
+#s3 .pill-sub {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+/* Flow step descriptions */
+#s6 .flow-desc {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+#s6 .out-desc {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   MASTER VISIBILITY FIX — ALL SMALL TEXT = PURE WHITE
+   This block wins over everything else
+═══════════════════════════════════════════════════════ */
+.slide * {
+  color: #FFFFFF;
+}
+
+/* Re-apply colored elements that should stay colored */
+.slide .eyebrow { color: var(--accent2) !important; }
+.slide .slide-title { color: #FFFFFF !important; }
+.slide .slide-title em { color: var(--accent2) !important; }
+.slide .tag-green { color: var(--green) !important; }
+.slide .tag-red { color: var(--red) !important; }
+.slide .tag-amber { color: var(--amber) !important; }
+.slide .tag-blue { color: var(--blue) !important; }
+.slide .tag-accent { color: var(--accent3) !important; }
+.slide .tag-teal { color: var(--teal) !important; }
+.slide .cwin { color: var(--green) !important; }
+.slide .cno { color: #FF8FA3 !important; }
+.slide .cpart { color: var(--amber) !important; }
+.slide .sig-red { color: var(--red) !important; }
+.slide .sig-amber { color: var(--amber) !important; }
+.slide .sig-green { color: var(--green) !important; }
+.slide .sig-blue { color: var(--blue) !important; }
+.slide .p-role { color: inherit !important; }
+.slide .ch-title { color: inherit !important; }
+.slide .ch-stat { color: inherit !important; }
+.slide .region-market { color: var(--accent2) !important; }
+.slide .alert-time { color: inherit !important; }
+.slide .flow-num { color: var(--accent) !important; }
+.slide .mstat-val { color: inherit !important; }
+.slide .logo-mark { color: inherit !important; }
+.slide .global-badge { color: var(--accent3) !important; }
+.slide .score-val { color: inherit !important; }
+.slide #s7 .alert:nth-child(1) .alert-time { color: var(--red) !important; }
+.slide #s7 .alert:nth-child(2) .alert-time { color: var(--amber) !important; }
+.slide #s7 .alert:nth-child(3) .alert-time { color: var(--blue) !important; }
+.slide #s7 .alert:nth-child(4) .alert-time { color: var(--green) !important; }
+
+/* Background colors stay dark */
+.slide .card,
+.slide .ch-card,
+.slide .flow-step,
+.slide .persona,
+.slide .alert,
+.slide .ci-src,
+.slide .gap-card,
+.slide .region,
+.slide .market-stat,
+.slide .out-card,
+.slide .price-panel,
+.slide .sku-table,
+.slide .cmp-table-wrap,
+.slide .verdict-card,
+.slide .pill-row {
+  background: var(--bg2);
+}
+
+:root{
+  --bg:#06070D;
+  --bg2:#0D0F1A;
+  --bg3:#141627;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.13);
+  --text:#F0EEF8;
+  --muted:#E8E6FF;
+  --muted2:#FFFFFF;
+  --accent:#6C63FF;
+  --accent2:#9B95FF;
+  --accent3:#C8C5FF;
+  --green:#00D68F;
+  --green2:#00A870;
+  --amber:#FFB547;
+  --red:#FF4D6D;
+  --blue:#4A9BFF;
+  --teal:#00C9B1;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow:hidden;background:var(--bg);}
+body{font-family:'Manrope',sans-serif;color:var(--text);}
+
+/* ── UNIVERSAL FONT VISIBILITY FIX — applies to every slide ── */
+.slide p,
+.slide li,
+.slide span:not(.tag):not(.signal):not(.platform-pill):not(.nav-pill):not(.scroll-pip),
+.slide div[class*="desc"],
+.slide div[class*="sub"],
+.slide div[class*="lbl"],
+.slide div[class*="stat-sm"],
+.slide div[class*="region-desc"],
+.slide div[class*="flow-desc"],
+.slide div[class*="out-desc"],
+.slide div[class*="prob-desc"],
+.slide div[class*="ch-sub"],
+.slide div[class*="alert-desc"],
+.slide div[class*="ci-src-desc"],
+.slide div[class*="elasticity-note"],
+.slide div[class*="gap-desc"],
+.slide div[class*="p-desc"],
+.slide div[class*="pill-sub"],
+.slide div[class*="close-desc"],
+.slide div[class*="close-bottom"],
+.slide div[class*="tagline"],
+.slide div[class*="tl-desc"],
+.slide div[class*="customer-desc"],
+.slide div[class*="mstat-lbl"],
+.slide div[class*="market-desc"] {
+  color: #E8E6FF !important;
+  font-weight: 500;
+}
+
+/* Keep colored elements their own color */
+.slide .eyebrow,
+.slide .alert-time,
+.slide .region-market,
+.slide .flow-num,
+.slide .ch-num,
+.slide .ch-stat,
+.slide .score-lbl,
+.slide .stat-lbl,
+.slide .cs-lbl { color: inherit; }
+
+/* SLIDE ENGINE */
+.deck{width:100vw;height:100vh;position:relative;}
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;
+  transition:opacity .5s ease, transform .5s ease;
+  transform:translateY(30px);
+  overflow-y:auto;
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+}
+.slide::-webkit-scrollbar{width:4px;}
+.slide::-webkit-scrollbar-track{background:transparent;}
+.slide::-webkit-scrollbar-thumb{background:var(--border2);border-radius:100px;}
+.slide::-webkit-scrollbar-thumb:hover{background:var(--muted2);}
+.slide.active{opacity:1;pointer-events:all;transform:translateY(0);}
+.slide.exit-up{opacity:0;transform:translateY(-30px);}
+
+/* SCROLL INDICATOR */
+.scroll-hint-inner{
+  position:sticky;bottom:90px;right:16px;
+  display:flex;justify-content:flex-end;
+  pointer-events:none;padding:0 20px;
+  opacity:0;transition:opacity .4s;
+  z-index:50;
+}
+.slide.active .scroll-hint-inner{opacity:1;}
+.scroll-pip{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  background:rgba(13,15,26,0.85);backdrop-filter:blur(12px);
+  border:1px solid var(--border2);border-radius:100px;
+  padding:8px 10px;font-size:9px;color:var(--muted);font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;
+  animation:pipBounce 1.8s ease-in-out infinite;
+}
+@keyframes pipBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.scroll-arrow{font-size:12px;}
+
+/* NAV */
+.nav{
+  position:fixed;bottom:32px;left:50%;transform:translateX(-50%);
+  z-index:200;display:flex;align-items:center;gap:12px;
+  background:rgba(13,15,26,0.9);backdrop-filter:blur(16px);
+  border:1px solid var(--border2);border-radius:100px;
+  padding:10px 20px;
+}
+.nav-dots{display:flex;gap:6px;align-items:center;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--muted2);cursor:pointer;transition:all .3s;}
+.dot.active{width:20px;border-radius:3px;background:var(--accent);}
+.dot:hover{background:var(--muted);}
+.nav-btn{
+  background:none;border:none;color:var(--muted);cursor:pointer;
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;transition:all .2s;
+}
+.nav-btn:hover{color:var(--text);background:rgba(255,255,255,0.05);}
+.slide-counter{font-size:11px;font-weight:700;color:var(--muted);min-width:36px;text-align:center;font-family:'DM Mono',monospace;}
+
+/* COMMON */
+.container{max-width:1100px;margin:0 auto;padding:0 60px;width:100%;}
+.slide-inner{flex:1;display:flex;flex-direction:column;justify-content:center;padding:80px 60px 120px;max-width:1200px;margin:0 auto;width:100%;min-height:100vh;}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--accent2);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.eyebrow::before{content:'';width:20px;height:1.5px;background:var(--accent);border-radius:2px;}
+.slide-title{font-family:'Fraunces',serif;font-size:clamp(36px,5vw,64px);line-height:1.05;letter-spacing:-1px;font-weight:700;margin-bottom:18px;}
+.slide-title em{font-style:italic;color:var(--accent2);}
+.slide-title .dim{color:var(--muted);}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:4px 12px;border-radius:100px;}
+.tag-green{background:rgba(0,214,143,0.12);color:var(--green);border:1px solid rgba(0,214,143,0.2);}
+.tag-red{background:rgba(255,77,109,0.12);color:var(--red);border:1px solid rgba(255,77,109,0.2);}
+.tag-amber{background:rgba(255,181,71,0.12);color:var(--amber);border:1px solid rgba(255,181,71,0.2);}
+.tag-blue{background:rgba(74,155,255,0.12);color:var(--blue);border:1px solid rgba(74,155,255,0.2);}
+.tag-accent{background:rgba(108,99,255,0.15);color:var(--accent3);border:1px solid rgba(108,99,255,0.25);}
+.tag-teal{background:rgba(0,201,177,0.12);color:var(--teal);border:1px solid rgba(0,201,177,0.2);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:20px 22px;transition:border-color .3s;}
+.card:hover{border-color:var(--border2);}
+.divider{border:none;border-top:1px solid var(--border);margin:20px 0;}
+
+/* ── SLIDE 1: COVER ── */
+#s1{background:var(--bg);}
+#s1 .bg-glow{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(108,99,255,0.18) 0%,transparent 70%);pointer-events:none;}
+#s1 .grid-lines{position:absolute;inset:0;opacity:0.03;background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:80px 80px;pointer-events:none;}
+#s1 .slide-inner{align-items:center;text-align:center;}
+#s1 .logo-mark{font-family:'Fraunces',serif;font-size:clamp(72px,10vw,120px);font-weight:900;letter-spacing:-4px;line-height:1;margin-bottom:16px;background:linear-gradient(135deg,#fff 0%,var(--accent2) 60%,var(--accent) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+#s1 .tagline{font-size:clamp(16px,2vw,22px);color:#E8E6FF;max-width:600px;line-height:1.7;margin-bottom:36px;font-weight:500;}
+#s1 .hero-tags{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+#s1 .stat-row{display:flex;gap:48px;margin-top:48px;padding-top:36px;border-top:1px solid var(--border);}
+#s1 .stat-val{font-family:'Fraunces',serif;font-size:36px;font-weight:700;color:var(--text);line-height:1;}
+#s1 .stat-val span{color:var(--accent2);}
+#s1 .stat-lbl{font-size:12px;color:#FFFFFF;margin-top:4px;font-weight:600;}
+
+/* ── SLIDE 2: GLOBAL PROBLEM ── */
+#s2{background:var(--bg);}
+#s2 .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px;}
+#s2 .prob-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:20px;position:relative;overflow:hidden;transition:all .3s;}
+#s2 .prob-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+#s2 .prob-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+#s2 .c1::before{background:var(--red);}
+#s2 .c2::before{background:var(--amber);}
+#s2 .c3::before{background:var(--accent);}
+#s2 .c4::before{background:var(--green);}
+#s2 .c5::before{background:var(--blue);}
+#s2 .c6::before{background:var(--teal);}
+#s2 .prob-icon{font-size:28px;margin-bottom:12px;}
+#s2 .prob-title{font-weight:700;font-size:14px;margin-bottom:6px;}
+#s2 .prob-desc{font-size:13px;color:#E8E6FF;line-height:1.6;font-weight:500;}
+#s2 .stat-strip{display:flex;gap:0;margin-bottom:28px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+#s2 .stat-item{flex:1;padding:14px 18px;border-right:1px solid var(--border);text-align:center;}
+#s2 .stat-item:last-child{border-right:none;}
+#s2 .stat-big{font-family:'Fraunces',serif;font-size:26px;font-weight:700;line-height:1;}
+#s2 .stat-sm{font-size:12px;color:#E0DEFF;margin-top:3px;font-weight:600;}
+
+/* ── SLIDE 3: WHO WE ARE ── */
+#s3 .intro-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+#s3 .intro-left .big-def{font-family:'Fraunces',serif;font-size:clamp(28px,3vw,42px);font-weight:700;line-height:1.2;margin-bottom:20px;}
+#s3 .intro-left p{font-size:15px;color:#E8E6FF;line-height:1.8;margin-bottom:16px;font-weight:500;}
+#s3 .intro-right{display:flex;flex-direction:column;gap:12px;}
+#s3 .pill-row{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:14px;transition:all .3s;}
+#s3 .pill-row:hover{border-color:var(--border2);}
+#s3 .pill-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+#s3 .pill-title{font-weight:700;font-size:13px;margin-bottom:2px;}
+#s3 .pill-sub{font-size:13px;color:#E8E6FF;font-weight:500;}
+#s3 .global-badge{display:inline-flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;color:var(--accent3);}
+
+/* ── SLIDE 4: 3 CHANNELS ── */
+#s4 .channel-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px;}
+#s4 .ch-card{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:26px;position:relative;overflow:hidden;transition:all .3s;}
+#s4 .ch-card:hover{transform:translateY(-4px);}
+#s4 .ch-glow{position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;opacity:0.08;}
+#s4 .ch-num{font-family:'DM Mono',monospace;font-size:12px;font-weight:600;color:#E8E6FF;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+#s4 .ch-num::before{content:'';width:24px;height:1px;}
+#s4 .ch-title{font-family:'Fraunces',serif;font-size:26px;font-weight:700;margin-bottom:8px;line-height:1.1;}
+#s4 .ch-sub{font-size:13px;color:#E8E6FF;margin-bottom:16px;line-height:1.6;font-weight:500;}
+#s4 .ch-platforms{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+#s4 .platform-pill{font-size:10px;font-weight:700;padding:3px 10px;border-radius:6px;}
+#s4 .ch-stat{font-family:'Fraunces',serif;font-size:32px;font-weight:700;margin-top:auto;}
+#s4 .ch-stat span{font-family:'Manrope',sans-serif;font-size:12px;color:#E8E6FF;font-weight:500;}
+
+/* ── SLIDE 5: GLOBAL MARKETS ── */
+#s5 .market-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:start;}
+#s5 .region-list{display:flex;flex-direction:column;gap:10px;}
+#s5 .region{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:16px;transition:all .3s;}
+#s5 .region:hover{border-color:var(--border2);}
+#s5 .region-flag{font-size:22px;}
+#s5 .region-name{font-weight:700;font-size:14px;}
+#s5 .region-desc{font-size:13px;color:#E8E6FF;font-weight:500;}
+#s5 .region-market{font-family:'DM Mono',monospace;font-size:13px;font-weight:500;color:var(--accent2);margin-left:auto;white-space:nowrap;}
+#s5 .market-right{display:flex;flex-direction:column;gap:12px;}
+#s5 .market-stat{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px 20px;}
+#s5 .mstat-val{font-family:'Fraunces',serif;font-size:36px;font-weight:700;line-height:1;margin-bottom:4px;}
+#s5 .mstat-lbl{font-size:13px;color:#E8E6FF;font-weight:500;}
+
+/* ── SLIDE 6: HOW IT WORKS ── */
+#s6 .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin:12px 0 20px;}
+#s6 .flow-step{background:var(--bg2);border:1px solid var(--border);padding:18px 16px;text-align:center;position:relative;transition:all .3s;}
+#s6 .flow-step:first-child{border-radius:14px 0 0 14px;}
+#s6 .flow-step:last-child{border-radius:0 14px 14px 0;}
+#s6 .flow-step:hover{background:var(--bg3);}
+#s6 .flow-step:not(:last-child)::after{content:'→';position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:#E8E6FF;font-size:16px;z-index:2;background:var(--bg);padding:0 2px;}
+#s6 .flow-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--accent);font-weight:500;margin-bottom:10px;}
+#s6 .flow-icon{font-size:24px;margin-bottom:8px;}
+#s6 .flow-title{font-weight:700;font-size:12px;margin-bottom:4px;}
+#s6 .flow-desc{font-size:12px;color:#E8E6FF;line-height:1.5;font-weight:500;}
+#s6 .output-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:0;}
+#s6 .out-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;text-align:center;transition:all .3s;}
+#s6 .out-card:hover{border-color:var(--border2);}
+#s6 .out-icon{font-size:20px;margin-bottom:6px;}
+#s6 .out-title{font-weight:700;font-size:12px;margin-bottom:4px;}
+#s6 .out-desc{font-size:12px;color:#E8E6FF;line-height:1.5;font-weight:500;}
+
+/* ── SLIDE 7: COMPETITOR INTELLIGENCE ── */
+#s7 .ci-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:28px;}
+#s7 .alert-feed{display:flex;flex-direction:column;gap:10px;}
+#s7 .alert{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;transition:all .3s;}
+#s7 .alert:hover{border-color:var(--border2);}
+#s7 .alert-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+#s7 .alert-title{font-weight:700;font-size:13px;margin-bottom:5px;color:var(--text);}
+#s7 .alert-desc{font-size:13px;color:#E8E6FF;line-height:1.6;font-weight:500;}
+#s7 .alert-time{font-size:11px;color:var(--accent2);margin-top:6px;font-family:'DM Mono',monospace;font-weight:500;letter-spacing:0.3px;}
+#s7 .ci-sources{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+#s7 .ci-src{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;transition:all .3s;}
+#s7 .ci-src:hover{border-color:var(--border2);}
+#s7 .ci-src-title{font-weight:700;font-size:12px;margin-bottom:4px;color:var(--text);}
+#s7 .ci-src-desc{font-size:13px;color:#E8E6FF;line-height:1.6;font-weight:500;}
+#s7 .ci-src-tag{margin-top:8px;}
+
+/* ── GLOBAL SMALL TEXT UPGRADES ── */
+/* Make all sub-descriptions brighter and color-matched per context */
+#s2 .prob-desc{font-size:12px;color:#FFFFFF;line-height:1.6;font-weight:500;}
+#s2 .stat-sm{font-size:11px;color:#FFFFFF;margin-top:3px;font-weight:600;}
+#s3 .pill-sub{font-size:12px;color:#FFFFFF;font-weight:500;}
+#s3 .intro-left p{font-size:15px;color:#FFFFFF;line-height:1.8;margin-bottom:16px;}
+#s4 .ch-sub{font-size:12px;color:#FFFFFF;margin-bottom:16px;line-height:1.6;font-weight:500;}
+#s5 .region-desc{font-size:12px;color:#FFFFFF;font-weight:500;}
+#s5 .mstat-lbl{font-size:12px;color:#FFFFFF;font-weight:500;}
+#s6 .flow-desc{font-size:11px;color:#FFFFFF;line-height:1.5;font-weight:500;}
+#s6 .out-desc{font-size:11px;color:#FFFFFF;line-height:1.5;font-weight:500;}
+#s8 .p-items li{font-size:12px;color:#FFFFFF;padding:5px 0;border-bottom:1px solid var(--border);display:flex;gap:7px;align-items:flex-start;line-height:1.5;font-weight:500;}
+#s9 .price-label{font-size:12px;min-width:80px;font-weight:600;}
+#s9 .elasticity-note{background:var(--bg3);border-radius:10px;padding:12px 14px;font-size:12px;color:#FFFFFF;line-height:1.6;margin-top:12px;font-weight:500;}
+#s10 .gc-desc{font-size:12px;color:#FFFFFF;line-height:1.6;font-weight:500;}
+#s10 .gc-who-pill{font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;background:var(--bg3);color:#EDEDFF;}
+#s11 .cmp-table td:first-child{color:#FFFFFF;font-weight:600;font-size:13px;}
+#s12 .close-desc{font-size:17px;color:#FFFFFF;max-width:560px;line-height:1.8;margin-bottom:40px;}
+#s12 .cs-lbl{font-size:12px;color:#EDEDFF;margin-top:4px;font-weight:600;}
+#s12 .close-bottom{margin-top:36px;font-size:14px;color:#FFFFFF;line-height:1.7;}
+
+/* Alert time color per alert type */
+#s7 .alert:nth-child(1) .alert-time{color:var(--red);}
+#s7 .alert:nth-child(2) .alert-time{color:var(--amber);}
+#s7 .alert:nth-child(3) .alert-time{color:var(--blue);}
+#s7 .alert:nth-child(4) .alert-time{color:var(--green);}
+
+/* Alert desc color per alert type */
+#s7 .alert:nth-child(1) .alert-desc{color:#FFD0DC;}
+#s7 .alert:nth-child(2) .alert-desc{color:#FFE8C0;}
+#s7 .alert:nth-child(3) .alert-desc{color:#C8E4FF;}
+#s7 .alert:nth-child(4) .alert-desc{color:#C0FFE8;}
+
+/* Slide 2 stat big colors */
+#s2 .stat-big{font-family:'Fraunces',serif;font-size:26px;font-weight:700;line-height:1;}
+
+/* Slide 5 region market color */
+#s5 .region-market{font-family:'DM Mono',monospace;font-size:14px;font-weight:700;color:var(--accent2);margin-left:auto;white-space:nowrap;}
+
+/* Slide 6 labels */
+#s6 .flow-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--accent);font-weight:700;margin-bottom:10px;letter-spacing:1px;}
+
+/* Slide 9 SKU muted channel */
+#s9 .sku-table-head{font-size:10px;font-weight:800;color:#FFFFFF;letter-spacing:1px;text-transform:uppercase;}
+#s9 .price-panel > div[style*="font-size:12px"]{color:#FFFFFF !important;}
+
+/* Slide 3 global badge */
+#s3 .global-badge{display:inline-flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:700;color:var(--accent3);}
+
+/* Slide 1 stat label */
+#s1 .stat-lbl{font-size:12px;color:#EDEDFF;margin-top:4px;font-weight:600;}
+
+/* Section labels inside slides */
+.section-label-sm{font-size:11px;font-weight:800;color:var(--muted);margin-bottom:10px;letter-spacing:1.5px;text-transform:uppercase;}
+.section-label-sm.green{color:var(--green);}
+.section-label-sm.blue{color:var(--blue);}
+.section-label-sm.amber{color:var(--amber);}
+.section-label-sm.accent{color:var(--accent2);}
+.section-label-sm.teal{color:var(--teal);}
+
+/* ── PERSONA LIST ITEMS — force bright ── */
+#s8 .p-items li {
+  color: #E8E6FF !important;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* ── COMPARISON TABLE ROWS ── */
+#s11 .cmp-table td {
+  color: #E8E6FF !important;
+}
+#s11 .cmp-table td:first-child {
+  color: #E8E6FF !important;
+  font-weight: 600;
+}
+
+/* ── ALL INLINE MUTED TEXT IN CARDS ── */
+.slide [style*="color:var(--muted)"],
+.slide [style*="color: var(--muted)"] {
+  color: #E8E6FF !important;
+}
+
+/* ── PROB CARD DESC ── */
+#s2 .prob-desc { color: #E8E6FF !important; }
+
+/* ── CHANNEL SUB TEXT ── */
+#s4 .ch-sub { color: #E8E6FF !important; }
+
+/* ── INTRO BODY TEXT ── */
+#s3 .intro-left p { color: #E8E6FF !important; }
+#s3 .pill-sub { color: #E0DEFF !important; }
+
+/* ── FLOW CARD DESCS ── */
+#s6 .flow-desc { color: #E8E6FF !important; }
+#s6 .out-desc  { color: #E8E6FF !important; }
+
+/* ── ALERT DESCS ── */
+#s7 .alert-desc  { color: #F0EEFF !important; }
+#s7 .ci-src-desc { color: #E8E6FF !important; }
+
+/* ── GAP CARD DESCS ── */
+#s10 .gc-desc { color: #E8E6FF !important; }
+
+/* ── CLOSE SLIDE ── */
+#s12 .close-desc   { color: #E8E6FF !important; }
+#s12 .close-bottom { color: #D8D6FF !important; }
+
+/* ── STAT LABELS ── */
+#s1 .stat-lbl  { color: #FFFFFF !important; }
+#s12 .cs-lbl   { color: #FFFFFF !important; }
+#s5 .mstat-lbl { color: #E0DEFF !important; }
+#s5 .region-desc { color: #E0DEFF !important; }
+
+/* ── ELASTICITY NOTE ── */
+#s9 .elasticity-note { color: #E8E6FF !important; }
+
+/* ── SKU TABLE ── */
+#s9 .sku-table-head span { color: #FFFFFF !important; }
+#s8 .persona-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+#s8 .persona{background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:22px 18px;transition:all .3s;position:relative;overflow:hidden;}
+#s8 .persona:hover{transform:translateY(-4px);}
+#s8 .persona::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+#s8 .p1::before{background:var(--amber);}
+#s8 .p2::before{background:var(--green);}
+#s8 .p3::before{background:var(--blue);}
+#s8 .p4::before{background:var(--accent2);}
+#s8 .p-role{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;}
+#s8 .p-title{font-family:'Fraunces',serif;font-size:20px;font-weight:700;margin-bottom:10px;}
+#s8 .p-items{list-style:none;}
+#s8 .p-items li{font-size:13px;color:#E8E6FF;padding:5px 0;border-bottom:1px solid var(--border);display:flex;gap:7px;align-items:flex-start;line-height:1.5;font-weight:500;}
+#s8 .p-items li:last-child{border-bottom:none;}
+#s8 .p-items li::before{content:'→';flex-shrink:0;margin-top:1px;font-size:10px;}
+#s8 .p1 .p-items li::before{color:var(--amber);}
+#s8 .p2 .p-items li::before{color:var(--green);}
+#s8 .p3 .p-items li::before{color:var(--blue);}
+#s8 .p4 .p-items li::before{color:var(--accent2);}
+
+/* ── SLIDE 9: SKU & PRICE ELASTICITY ── */
+#s9 .sku-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+#s9 .sku-table{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+#s9 .sku-table-head{background:var(--bg3);padding:10px 14px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 90px;gap:8px;font-size:12px;font-weight:700;color:#E8E6FF;letter-spacing:1px;text-transform:uppercase;}
+#s9 .sku-row{padding:11px 14px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 90px;gap:8px;border-top:1px solid var(--border);align-items:center;font-size:12px;transition:background .2s;}
+#s9 .sku-row:hover{background:var(--bg3);}
+#s9 .signal{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;padding:3px 9px;border-radius:100px;}
+#s9 .sig-red{background:rgba(255,77,109,0.15);color:var(--red);}
+#s9 .sig-amber{background:rgba(255,181,71,0.15);color:var(--amber);}
+#s9 .sig-green{background:rgba(0,214,143,0.15);color:var(--green);}
+#s9 .sig-blue{background:rgba(74,155,255,0.15);color:var(--blue);}
+#s9 .price-panel{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px;}
+#s9 .price-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+#s9 .price-label{font-size:13px;color:#E8E6FF;min-width:80px;font-weight:600;}
+#s9 .price-bar{flex:1;height:6px;background:var(--bg3);border-radius:100px;overflow:hidden;}
+#s9 .price-fill{height:100%;border-radius:100px;}
+#s9 .price-val{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;min-width:40px;text-align:right;}
+#s9 .elasticity-note{background:var(--bg3);border-radius:10px;padding:12px 14px;font-size:13px;color:#E8E6FF;line-height:1.6;margin-top:12px;font-weight:500;}
+
+/* ── SLIDE 10: GAP ANALYSIS ── */
+#s10 .gap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+#s10 .gap-card{background:var(--bg2);border:1px solid;border-radius:14px;padding:20px;position:relative;overflow:hidden;transition:all .3s;}
+#s10 .gap-card:hover{transform:translateY(-3px);}
+#s10 .gap-card.filled{border-color:rgba(0,214,143,0.2);}
+#s10 .gap-card.partial{border-color:rgba(255,181,71,0.15);}
+#s10 .gc-num{font-family:'Fraunces',serif;font-size:48px;font-weight:700;color:rgba(255,255,255,0.04);position:absolute;top:8px;right:14px;line-height:1;}
+#s10 .gc-tag{margin-bottom:10px;}
+#s10 .gc-title{font-weight:700;font-size:13px;margin-bottom:6px;}
+#s10 .gc-desc{font-size:13px;color:#E8E6FF;line-height:1.6;font-weight:500;}
+#s10 .gc-who{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px;}
+#s10 .gc-who-pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:4px;background:var(--bg3);color:#FFFFFF;}
+
+/* ── SLIDE 11: COMPETITOR COMPARE ── */
+#s11 .cmp-table-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+#s11 .cmp-table{width:100%;border-collapse:collapse;}
+#s11 .cmp-table th{padding:13px 16px;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#E8E6FF;background:var(--bg3);border-bottom:1px solid var(--border);text-align:left;}
+#s11 .cmp-table th:not(:first-child){text-align:center;}
+#s11 .cmp-table th.navtics-th{color:var(--accent2);}
+#s11 .cmp-table td{padding:11px 16px;font-size:12px;border-bottom:1px solid var(--border);vertical-align:middle;}
+#s11 .cmp-table tr:last-child td{border-bottom:none;}
+#s11 .cmp-table tr:hover td{background:rgba(255,255,255,0.02);}
+#s11 .cmp-table td:first-child{color:#E8E6FF;font-weight:600;font-size:13px;}
+#s11 .cmp-table td:not(:first-child){text-align:center;}
+#s11 .cmp-table td.cat{background:var(--bg3);font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted2);padding:8px 16px;}
+#s11 .navtics-td{background:rgba(108,99,255,0.05);}
+.cwin{color:var(--green);font-weight:700;}
+.cno{color:#FF8FA3;font-weight:600;}
+.cpart{color:var(--amber);font-weight:600;}
+
+/* ── SLIDE 12: CLOSING ── */
+#s12{background:var(--bg);}
+#s12 .bg-close{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 100%,rgba(0,214,143,0.1) 0%,transparent 65%);pointer-events:none;}
+#s12 .slide-inner{align-items:center;text-align:center;}
+#s12 .close-title{font-family:'Fraunces',serif;font-size:clamp(48px,7vw,88px);font-weight:900;letter-spacing:-2px;line-height:0.95;margin-bottom:24px;}
+#s12 .close-title em{font-style:italic;color:var(--green);}
+#s12 .close-desc{font-size:17px;color:#E8E6FF;max-width:560px;line-height:1.8;margin-bottom:40px;font-weight:500;}
+#s12 .close-stats{display:flex;gap:40px;justify-content:center;padding:28px 48px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;}
+#s12 .cs-val{font-family:'Fraunces',serif;font-size:32px;font-weight:700;color:var(--text);}
+#s12 .cs-val span{color:var(--green);}
+#s12 .cs-lbl{font-size:12px;color:#FFFFFF;margin-top:4px;font-weight:600;}
+#s12 .close-bottom{margin-top:36px;font-size:14px;color:#E8E6FF;line-height:1.7;font-weight:500;}
+#s12 .close-bottom strong{color:var(--accent3);}
+
+/* KEY PRESS HINT */
+.key-hint{position:fixed;bottom:32px;right:32px;font-size:10px;color:var(--muted2);display:flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;z-index:200;}
+.key{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid var(--border2);border-radius:4px;font-size:10px;color:var(--muted);}
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+<!-- ──────── SLIDE 1: COVER ──────── -->
+<div class="slide active" id="s1">
+  <div class="bg-glow"></div>
+  <div class="grid-lines"></div>
+  <div class="slide-inner">
+    <div class="logo-mark">Navtics</div>
+    <p class="tagline">The global forecasting intelligence platform for CPG brands, modern trade retailers, and quick commerce operators — powered by real-time AI and competitor intelligence.</p>
+    <div class="hero-tags">
+      <span class="tag tag-green">🌍 Global platform</span>
+      <span class="tag tag-accent">🤖 97%+ forecast accuracy</span>
+      <span class="tag tag-blue">3 channels unified</span>
+      <span class="tag tag-teal">Real-time competitor data</span>
+      <span class="tag tag-amber">4 persona dashboards</span>
+    </div>
+    <div class="stat-row">
+      <div><div class="stat-val">$<span>32</span>T</div><div class="stat-lbl">Global retail market</div></div>
+      <div><div class="stat-val"><span>5,000</span>+</div><div class="stat-lbl">Brands unserved</div></div>
+      <div><div class="stat-val">97<span>%</span></div><div class="stat-lbl">Forecast accuracy</div></div>
+      <div><div class="stat-val"><span>0</span></div><div class="stat-lbl">Platforms like Navtics</div></div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ──────── SLIDE 2: GLOBAL PROBLEM ──────── -->
+<div class="slide" id="s2">
+  <div class="slide-inner">
+    <div class="eyebrow">The problem</div>
+    <div class="slide-title">What retail & FMCG brands are <em>struggling with</em> today</div>
+    <div class="stat-strip">
+      <div class="stat-item"><div class="stat-big" style="color:var(--red)">66%</div><div class="stat-sm">brands still use Excel for forecasting</div></div>
+      <div class="stat-item"><div class="stat-big" style="color:var(--amber)">$1.1T</div><div class="stat-sm">lost globally to inventory problems</div></div>
+      <div class="stat-item"><div class="stat-big" style="color:var(--accent2)">3-4%</div><div class="stat-sm">revenue lost to stockouts annually</div></div>
+      <div class="stat-item"><div class="stat-big" style="color:var(--blue)">72%</div><div class="stat-sm">avg forecast accuracy without AI</div></div>
+      <div class="stat-item"><div class="stat-big" style="color:var(--green)">80%</div><div class="stat-sm">planning decisions still manual</div></div>
+    </div>
+    <div class="problem-grid">
+      <div class="prob-card c1"><div class="prob-icon">📦</div><div class="prob-title">No channel-wise forecasting</div><div class="prob-desc">Brands forecast total sales — not split by CPG brand, modern trade chains, and quick commerce separately. One number for everything means wrong everywhere.</div></div>
+      <div class="prob-card c2"><div class="prob-icon">🔍</div><div class="prob-title">Zero competitor visibility</div><div class="prob-desc">Brands have no real-time view of what competitors are pricing, promoting, or running out of. They find out weeks too late, after the opportunity is gone.</div></div>
+      <div class="prob-card c3"><div class="prob-icon">🗃️</div><div class="prob-title">Disconnected data silos</div><div class="prob-desc">Supply chain, finance, and sales teams all work on different systems with different numbers. No single source of truth across the organization.</div></div>
+      <div class="prob-card c4"><div class="prob-icon">🎯</div><div class="prob-title">Festival demand blindness</div><div class="prob-desc">Brands miss Diwali, Ramadan, Christmas, Super Bowl demand spikes because their global AI models don't understand local cultural demand patterns.</div></div>
+      <div class="prob-card c5"><div class="prob-icon">💸</div><div class="prob-title">Enterprise tools too expensive</div><div class="prob-desc">o9 Solutions starts at $150K/year. Asper.ai starts at $80K/year. Mid-size brands globally are priced out of AI forecasting entirely.</div></div>
+      <div class="prob-card c6"><div class="prob-icon">⚡</div><div class="prob-title">Quick commerce ignored</div><div class="prob-desc">Blinkit, Zepto, Getir, GoPuff, Gorillas growing 80-100% YoY globally. Zero forecasting platforms exist for dark store replenishment velocity.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────── SLIDE 3: WHO IS NAVTICS ──────── -->
+<div class="slide" id="s3">
+  <div class="slide-inner">
+    <div class="eyebrow">What is Navtics</div>
+    <div class="intro-layout">
+      <div class="intro-left">
+        <div class="big-def">The <em style="font-style:italic;color:var(--accent2)">first platform</em> that unifies forecasting across CPG, modern trade & quick commerce — with competitor intelligence built in.</div>
+        <p>Navtics connects to any company's ERP system, splits their data by channel, runs AI-powered forecasts with 97%+ accuracy, and shows them exactly what their competitors are doing — all in one dashboard.</p>
+        <p>Built for any brand selling through organised retail globally — from India's Blinkit to UK's Getir, from Southeast Asia's GrabMart to UAE's Talabat. <strong style="color:var(--accent3)">One platform. Every market.</strong></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <span class="global-badge">🌏 India</span>
+          <span class="global-badge">🌍 Middle East</span>
+          <span class="global-badge">🌎 Southeast Asia</span>
+          <span class="global-badge">🌍 Europe</span>
+          <span class="global-badge">🌎 Americas</span>
+        </div>
+      </div>
+      <div class="intro-right">
+        <div class="pill-row">
+          <div class="pill-icon" style="background:rgba(108,99,255,0.15);">🔌</div>
+          <div><div class="pill-title">Connect your ERP</div><div class="pill-sub">SAP · Oracle · Tally · Busy · Marg · any system</div></div>
+        </div>
+        <div class="pill-row">
+          <div class="pill-icon" style="background:rgba(0,214,143,0.12);">🧠</div>
+          <div><div class="pill-title">AI splits by channel</div><div class="pill-sub">CPG · Modern trade · Quick commerce — separate forecasts</div></div>
+        </div>
+        <div class="pill-row">
+          <div class="pill-icon" style="background:rgba(255,181,71,0.12);">📊</div>
+          <div><div class="pill-title">97%+ forecast accuracy</div><div class="pill-sub">Festival AI · geo-level · price elasticity · competitor signals</div></div>
+        </div>
+        <div class="pill-row">
+          <div class="pill-icon" style="background:rgba(255,77,109,0.12);">🔭</div>
+          <div><div class="pill-title">See competitor moves</div><div class="pill-sub">Pricing · OOS · shelf share · promotions — real time</div></div>
+        </div>
+        <div class="pill-row">
+          <div class="pill-icon" style="background:rgba(74,155,255,0.12);">👥</div>
+          <div><div class="pill-title">4 team dashboards</div><div class="pill-sub">CFO · Supply chain · Sales · Marketing — each tailored</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────── SLIDE 4: 3 CHANNELS ──────── -->
+<div class="slide" id="s4">
+  <div class="slide-inner">
+    <div class="eyebrow">3-channel architecture</div>
+    <div class="slide-title">One platform. <em>Three channels.</em> Every market.</div>
+    <div class="channel-cards">
+
+      <div class="ch-card" style="border-color:rgba(0,201,177,0.2);">
+        <div class="ch-glow" style="background:var(--teal);"></div>
+        <div class="ch-num" style="color:var(--teal);">01 <span style="background:var(--teal);height:1px;width:24px;display:inline-block;opacity:0.4;"></span></div>
+        <div class="ch-title" style="color:var(--teal);">CPG / FMCG</div>
+        <div class="ch-sub">Brand-level demand forecasting. SKU-level signals across every product in your portfolio.</div>
+        <div class="ch-platforms">
+          <span class="platform-pill" style="background:rgba(0,201,177,0.12);color:var(--teal);">HUL</span>
+          <span class="platform-pill" style="background:rgba(0,201,177,0.12);color:var(--teal);">Nestlé</span>
+          <span class="platform-pill" style="background:rgba(0,201,177,0.12);color:var(--teal);">P&G</span>
+          <span class="platform-pill" style="background:rgba(0,201,177,0.12);color:var(--teal);">Parle</span>
+          <span class="platform-pill" style="background:rgba(0,201,177,0.12);color:var(--teal);">Mondelēz</span>
+          <span class="platform-pill" style="background:rgba(0,201,177,0.12);color:var(--teal);">Dabur</span>
+        </div>
+        <div style="font-size:11px;color:#E8E6FF;line-height:1.6;margin-bottom:14px;font-weight:500;font-weight:700;color:#FFFFFF">Category trends · promo impact · price elasticity · competitor brand share movement</div>
+        <div class="ch-stat" style="color:var(--teal);">$9.6T <span style="display:block;">global CPG market</span></div>
+      </div>
+
+      <div class="ch-card" style="border-color:rgba(74,155,255,0.2);">
+        <div class="ch-glow" style="background:var(--blue);"></div>
+        <div class="ch-num" style="color:var(--blue);">02 <span style="background:var(--blue);height:1px;width:24px;display:inline-block;opacity:0.4;"></span></div>
+        <div class="ch-title" style="color:var(--blue);">Modern trade</div>
+        <div class="ch-sub">Store-level sell-through forecasting for organised retail chains globally.</div>
+        <div class="ch-platforms">
+          <span class="platform-pill" style="background:rgba(74,155,255,0.12);color:var(--blue);">DMart</span>
+          <span class="platform-pill" style="background:rgba(74,155,255,0.12);color:var(--blue);">Reliance</span>
+          <span class="platform-pill" style="background:rgba(74,155,255,0.12);color:var(--blue);">Tesco</span>
+          <span class="platform-pill" style="background:rgba(74,155,255,0.12);color:var(--blue);">Walmart</span>
+          <span class="platform-pill" style="background:rgba(74,155,255,0.12);color:var(--blue);">Carrefour</span>
+          <span class="platform-pill" style="background:rgba(74,155,255,0.12);color:var(--blue);">Lulu</span>
+        </div>
+        <div style="font-size:11px;color:#E8E6FF;line-height:1.6;margin-bottom:14px;font-weight:500;font-weight:700;color:#FFFFFF">Store-level velocity · planogram compliance · shelf share vs rivals · promo ROI per chain</div>
+        <div class="ch-stat" style="color:var(--blue);">$14.2T <span style="display:block;">global modern retail</span></div>
+      </div>
+
+      <div class="ch-card" style="border-color:rgba(255,77,109,0.2);">
+        <div class="ch-glow" style="background:var(--red);"></div>
+        <div class="ch-num" style="color:var(--red);">03 <span style="background:var(--red);height:1px;width:24px;display:inline-block;opacity:0.4;"></span></div>
+        <div class="ch-title" style="color:var(--red);">Quick commerce</div>
+        <div class="ch-sub">Dark store velocity forecasting for 10-minute delivery operators worldwide.</div>
+        <div class="ch-platforms">
+          <span class="platform-pill" style="background:rgba(255,77,109,0.12);color:var(--red);">Blinkit</span>
+          <span class="platform-pill" style="background:rgba(255,77,109,0.12);color:var(--red);">Zepto</span>
+          <span class="platform-pill" style="background:rgba(255,77,109,0.12);color:var(--red);">Swiggy</span>
+          <span class="platform-pill" style="background:rgba(255,77,109,0.12);color:var(--red);">Zomato</span>
+          <span class="platform-pill" style="background:rgba(255,77,109,0.12);color:var(--red);">Getir</span>
+          <span class="platform-pill" style="background:rgba(255,77,109,0.12);color:var(--red);">GoPuff</span>
+          <span class="platform-pill" style="background:rgba(255,77,109,0.12);color:var(--red);">Gorillas</span>
+          <span class="platform-pill" style="background:rgba(255,77,109,0.12);color:var(--red);">GrabMart</span>
+        </div>
+        <div style="font-size:11px;color:#E8E6FF;line-height:1.6;margin-bottom:14px;font-weight:500;font-weight:700;color:#FFFFFF">10-min demand velocity · dark store replenishment · competitor OOS alerts · surge detection</div>
+        <div class="ch-stat" style="color:var(--red);">$300B+ <span style="display:block;">growing 80–100% YoY</span></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ──────── SLIDE 5: GLOBAL MARKETS ──────── -->
+<div class="slide" id="s5">
+  <div class="slide-inner">
+    <div class="eyebrow">Global reach</div>
+    <div class="slide-title">We are targeting <em>worldwide</em> — not just India</div>
+    <div class="market-layout">
+      <div class="region-list">
+        <div class="region"><div class="region-flag">🇮🇳</div><div><div class="region-name">India</div><div class="region-desc">CPG + MT (DMart, Reliance) + QC (Blinkit, Zepto, Swiggy)</div></div><div class="region-market">$1.06T</div></div>
+        <div class="region"><div class="region-flag">🇸🇦</div><div><div class="region-name">Middle East & GCC</div><div class="region-desc">MT (Lulu, Carrefour) + QC (Talabat, Noon, Instashop)</div></div><div class="region-market">$680B</div></div>
+        <div class="region"><div class="region-flag">🇸🇬</div><div><div class="region-name">Southeast Asia</div><div class="region-desc">CPG + MT (Giant, NTUC) + QC (GrabMart, Pandamart)</div></div><div class="region-market">$1.3T</div></div>
+        <div class="region"><div class="region-flag">🇬🇧</div><div><div class="region-name">UK & Europe</div><div class="region-desc">MT (Tesco, Carrefour) + QC (Getir, Gorillas, Flink)</div></div><div class="region-market">$3.8T</div></div>
+        <div class="region"><div class="region-flag">🇺🇸</div><div><div class="region-name">North America</div><div class="region-desc">MT (Walmart, Target) + QC (GoPuff, DoorDash Dash Mart)</div></div><div class="region-market">$5.6T</div></div>
+        <div class="region"><div class="region-flag">🌏</div><div><div class="region-name">Rest of World</div><div class="region-desc">Any market with CPG brands + organised retail + aggregators</div></div><div class="region-market">$19T+</div></div>
+      </div>
+      <div class="market-right">
+        <div class="market-stat"><div class="mstat-val" style="color:var(--accent2);">$32T</div><div class="mstat-lbl">Total addressable global retail market</div></div>
+        <div class="market-stat"><div class="mstat-val" style="color:var(--green);">India first</div><div class="mstat-lbl">Home market · fastest growing QC market globally · natural starting point for the platform</div></div>
+        <div class="market-stat"><div class="mstat-val" style="color:var(--amber);">Same model</div><div class="mstat-lbl">CPG + MT + QC structure exists in every major retail market. Build once in India. Replicate globally.</div></div>
+        <div style="background:var(--bg2);border:1px solid rgba(0,214,143,0.2);border-radius:14px;padding:16px;">
+          <div style="font-size:11px;font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;">▸ NAVTICS GTM PATH</div>
+          <div style="font-size:13px;color:#FFFFFF;line-height:1.8;font-weight:500;font-weight:700;color:#FFFFFF">India (2025–26) → Middle East & SEA (2026–27) → UK & Europe (2027–28) → North America (2028+)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────── SLIDE 6: HOW IT WORKS ──────── -->
+<div class="slide" id="s6">
+  <div class="slide-inner">
+    <div class="eyebrow">Platform flow</div>
+    <div class="slide-title">From raw ERP data to <em>intelligent decisions</em></div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-num">01</div>
+        <div class="flow-icon">🔌</div>
+        <div class="flow-title">Connect ERP</div>
+        <div class="flow-desc">SAP, Oracle, Tally, Busy, Marg — any system. Real-time sync every 15 mins.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">02</div>
+        <div class="flow-icon">⚡</div>
+        <div class="flow-title">Unify data</div>
+        <div class="flow-desc">Primary + secondary + tertiary sales merged into one clean model automatically.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">03</div>
+        <div class="flow-icon">🧠</div>
+        <div class="flow-title">Channel AI</div>
+        <div class="flow-desc">Separate AI model per channel. Festival calendar. Geo signals. Price elasticity.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">04</div>
+        <div class="flow-icon">🔭</div>
+        <div class="flow-title">Competitor layer</div>
+        <div class="flow-desc">NielsenIQ + e-comm scraping + shelf AI + social signals. What rivals are doing now.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">05</div>
+        <div class="flow-icon">📊</div>
+        <div class="flow-title">4 dashboards</div>
+        <div class="flow-desc">CFO, supply chain, sales, marketing — each team sees what matters to their job.</div>
+      </div>
+    </div>
+    <div style="font-size:11px;font-weight:800;color:var(--accent2);margin:8px 0 14px;letter-spacing:2px;text-transform:uppercase;">▸ WHAT EACH TEAM GETS</div>
+    <div class="output-row">
+      <div class="out-card"><div class="out-icon">💰</div><div class="out-title" style="color:var(--amber);">CFO / Finance</div><div class="out-desc">Revenue by channel · P&L scenarios · working capital · festival revenue forecast</div></div>
+      <div class="out-card"><div class="out-icon">📦</div><div class="out-title" style="color:var(--green);">Supply chain</div><div class="out-desc">SKU stock signals · days-of-cover · reorder alerts · lead time warnings</div></div>
+      <div class="out-card"><div class="out-icon">🎯</div><div class="out-title" style="color:var(--blue);">Sales team</div><div class="out-desc">Channel to push · rival OOS opportunity · deal priority · territory tracker</div></div>
+      <div class="out-card"><div class="out-icon">📣</div><div class="out-title" style="color:var(--accent2);">Marketing</div><div class="out-desc">Promo timing · campaign ROI before spend · competitor ad signals · category share</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────── SLIDE 7: COMPETITOR INTELLIGENCE ──────── -->
+<div class="slide" id="s7">
+  <div class="slide-inner">
+    <div class="eyebrow">Competitor intelligence</div>
+    <div class="slide-title">See what your <em>rivals are doing</em> — before your sales team does</div>
+    <div class="ci-layout">
+      <div>
+        <div style="font-size:11px;font-weight:800;color:var(--red);margin-bottom:10px;letter-spacing:2px;text-transform:uppercase;">▸ LIVE ALERTS FEED</div>
+        <div class="alert-feed">
+          <div class="alert"><div class="alert-dot" style="background:var(--red);"></div><div><div class="alert-title">Competitor OOS — Blinkit Delhi NCR</div><div class="alert-desc">Rival brand X is out of stock on Blinkit Delhi. 24-48hr window to capture demand. Alert sent to sales team.</div><div class="alert-time">2 min ago · Quick commerce · North India</div></div></div>
+          <div class="alert"><div class="alert-dot" style="background:var(--amber);"></div><div><div class="alert-title">Price drop detected — DMart Maharashtra</div><div class="alert-desc">Competitor dropped price by 8% in Reliance Smart stores across Maharashtra. Revenue risk: estimated ₹1.2Cr this quarter.</div><div class="alert-time">18 min ago · Modern trade · West India</div></div></div>
+          <div class="alert"><div class="alert-dot" style="background:var(--blue);"></div><div><div class="alert-title">Rival ad spend spike — Instagram India</div><div class="alert-desc">Competitor brand Y increased digital ad spend by 3x this week. Likely new product launch or promotional push incoming.</div><div class="alert-time">1 hr ago · Digital signals · Pan India</div></div></div>
+          <div class="alert"><div class="alert-dot" style="background:var(--green);"></div><div><div class="alert-title">Shelf share gained — Big Bazaar Bangalore</div><div class="alert-desc">Your brand gained 4% additional shelf share in Bangalore Big Bazaar stores this week vs last fortnight.</div><div class="alert-time">3 hr ago · MT shelf AI · South India</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:800;color:var(--accent2);margin-bottom:10px;letter-spacing:2px;text-transform:uppercase;">▸ 5 INTELLIGENCE DATA SOURCES</div>
+        <div class="ci-sources">
+          <div class="ci-src"><div class="ci-src-title">NielsenIQ data</div><div class="ci-src-desc">Retail audit data · brand share · category movement · market intelligence</div><div class="ci-src-tag"><span class="tag tag-accent">Buy partnership</span></div></div>
+          <div class="ci-src"><div class="ci-src-title">E-commerce scraping</div><div class="ci-src-desc">Amazon, Flipkart, Blinkit, Zepto — pricing, OOS, BSR rank, seller data</div><div class="ci-src-tag"><span class="tag tag-blue">Real-time scrape</span></div></div>
+          <div class="ci-src"><div class="ci-src-title">MT shelf photo AI</div><div class="ci-src-desc">Field agent photos → AI reads share of shelf, promo display, placement</div><div class="ci-src-tag"><span class="tag tag-green">Field + AI vision</span></div></div>
+          <div class="ci-src"><div class="ci-src-title">Digital signals</div><div class="ci-src-desc">Google Trends · Instagram ad spend · competitor job postings · social listening</div><div class="ci-src-tag"><span class="tag tag-amber">AI scraped</span></div></div>
+          <div class="ci-src" style="grid-column:1/-1;"><div class="ci-src-title">Network benchmark data — your growing moat</div><div class="ci-src-desc">As Navtics adds clients in the same category, anonymized cross-client patterns create a market benchmark. By client 50, this data becomes defensible and unique — impossible for competitors to replicate.</div><div class="ci-src-tag"><span class="tag tag-teal">Own data network</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────── SLIDE 8: 4 PERSONAS ──────── -->
+<div class="slide" id="s8">
+  <div class="slide-inner">
+    <div class="eyebrow">Role-specific dashboards</div>
+    <div class="slide-title">Every team sees <em>exactly what they need</em></div>
+    <p style="color:#E8E6FF;font-size:14px;margin-bottom:20px;font-weight:700;color:#FFFFFF">One platform, four views. CFO, supply chain, sales, and marketing each get a dashboard built around their specific job — not a generic screen they have to interpret.</p>
+    <div class="persona-grid">
+      <div class="persona p1">
+        <div class="p-role" style="color:var(--amber);">01 · Finance</div>
+        <div class="p-title">CFO & Finance team</div>
+        <ul class="p-items">
+          <li>Revenue forecast split by CPG / MT / QC</li>
+          <li>Working capital locked in excess inventory</li>
+          <li>Scenario P&L — best / base / worst case</li>
+          <li>Festival revenue prediction 6 weeks ahead</li>
+          <li>Competitor pricing → revenue risk alert</li>
+          <li>Budget vs actual real-time tracking</li>
+        </ul>
+      </div>
+      <div class="persona p2">
+        <div class="p-role" style="color:var(--green);">02 · Operations</div>
+        <div class="p-title">Supply chain team</div>
+        <ul class="p-items">
+          <li>SKU signals — Red / Amber / Green / Blue</li>
+          <li>Days-of-cover per SKU per channel</li>
+          <li>Lead time alerts before stock hits critical</li>
+          <li>Price change → stock quantity auto-update</li>
+          <li>Shelf-life filter for perishables</li>
+          <li>Festival stock build plan — 6 weeks advance</li>
+        </ul>
+      </div>
+      <div class="persona p3">
+        <div class="p-role" style="color:var(--blue);">03 · Revenue</div>
+        <div class="p-title">Sales team</div>
+        <ul class="p-items">
+          <li>Which channel to push this week</li>
+          <li>Rival OOS → your sales opportunity alert</li>
+          <li>Competitor price gap to exploit now</li>
+          <li>Territory performance vs forecast</li>
+          <li>Top 5 SKUs to push per territory</li>
+          <li>Mobile-friendly — works in the field</li>
+        </ul>
+      </div>
+      <div class="persona p4">
+        <div class="p-role" style="color:var(--accent2);">04 · Growth</div>
+        <div class="p-title">Marketing team</div>
+        <ul class="p-items">
+          <li>Best time to run promos by channel</li>
+          <li>Promo ROI forecast before you spend</li>
+          <li>Festival campaign timing — Diwali / IPL</li>
+          <li>Competitor ad spend spike detection</li>
+          <li>Category share movement tracker</li>
+          <li>MT gondola vs QC banner timing advice</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────── SLIDE 9: SKU + PRICE ELASTICITY ──────── -->
+<div class="slide" id="s9">
+  <div class="slide-inner">
+    <div class="eyebrow">Supply intelligence</div>
+    <div class="slide-title">SKU-level stock signals + <em>price elasticity engine</em></div>
+    <div class="sku-layout">
+      <div>
+        <div style="font-size:11px;font-weight:800;color:var(--green);margin-bottom:10px;letter-spacing:2px;text-transform:uppercase;">▸ LIVE SKU STOCK DASHBOARD</div>
+        <div class="sku-table">
+          <div class="sku-table-head"><span>Product / SKU</span><span>Channel</span><span>Forecast</span><span>Stock left</span><span>Signal</span></div>
+          <div class="sku-row"><span style="font-weight:600;">Parle-G 100g</span><span style="color:var(--teal);font-weight:600;">Gen. Trade</span><span style="color:#C0C0E0;">48,000</span><span style="color:var(--red);font-weight:700;">1,800</span><span><span class="signal sig-red">● CRITICAL</span></span></div>
+          <div class="sku-row"><span style="font-weight:600;">Maggi 2min</span><span style="color:var(--blue);font-weight:600;">Modern Trade</span><span style="color:#C0C0E0;">22,000</span><span style="color:var(--amber);font-weight:700;">5,200</span><span><span class="signal sig-amber">● REORDER</span></span></div>
+          <div class="sku-row"><span style="font-weight:600;">Horlicks 500g</span><span style="color:var(--accent2);font-weight:600;">E-commerce</span><span style="color:#C0C0E0;">3,200</span><span style="color:var(--green);font-weight:700;">3,800</span><span><span class="signal sig-green">● HEALTHY</span></span></div>
+          <div class="sku-row"><span style="font-weight:600;">Amul Butter</span><span style="color:var(--red);font-weight:600;">Quick comm</span><span style="color:#C0C0E0;">35,000</span><span style="color:var(--blue);font-weight:700;">68,000</span><span><span class="signal sig-blue">● OVERSTOCK</span></span></div>
+          <div class="sku-row"><span style="font-weight:600;">Lay's Classic</span><span style="color:var(--red);font-weight:600;">Quick comm</span><span style="color:#C0C0E0;">9,500</span><span style="color:var(--amber);font-weight:700;">2,800</span><span><span class="signal sig-amber">● REORDER</span></span></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <span class="tag tag-red">● Critical — order today</span>
+          <span class="tag tag-amber">● Reorder — within 7 days</span>
+          <span class="tag tag-green">● Healthy</span>
+          <span class="tag tag-blue">● Overstock — pause</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:800;color:var(--amber);margin-bottom:10px;letter-spacing:2px;text-transform:uppercase;">▸ PRICE ELASTICITY ENGINE</div>
+        <div class="price-panel">
+          <div style="font-size:12px;color:#FFFFFF;margin-bottom:14px;font-weight:500;line-height:1.6;font-weight:700;color:#FFFFFF">What happens to demand & stock when you change price — per SKU, per channel</div>
+          <div class="price-row"><div class="price-label" style="color:var(--red);">Price −20%</div><div class="price-bar"><div class="price-fill" style="width:80%;background:var(--green);"></div></div><div class="price-val" style="color:var(--green);">+40%</div></div>
+          <div class="price-row"><div class="price-label" style="color:var(--amber);">Price −10%</div><div class="price-bar"><div class="price-fill" style="width:55%;background:var(--teal);"></div></div><div class="price-val" style="color:var(--teal);">+18%</div></div>
+          <div class="price-row"><div class="price-label" style="color:#E8E6FF;">No change</div><div class="price-bar"><div class="price-fill" style="width:40%;background:var(--muted2);"></div></div><div class="price-val" style="color:#E8E6FF;">—</div></div>
+          <div class="price-row"><div class="price-label" style="color:var(--amber);">Price +10%</div><div class="price-bar"><div class="price-fill" style="width:28%;background:var(--amber);"></div></div><div class="price-val" style="color:var(--amber);">−15%</div></div>
+          <div class="price-row"><div class="price-label" style="color:var(--red);">Price +20%</div><div class="price-bar"><div class="price-fill" style="width:16%;background:var(--red);"></div></div><div class="price-val" style="color:var(--red);">−32%</div></div>
+          <div class="elasticity-note">When marketing changes price, Navtics automatically recalculates demand and adjusts the stock order recommendation for supply chain — instantly, per SKU, per channel.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────── SLIDE 10: GAP ANALYSIS ──────── -->
+<div class="slide" id="s10">
+  <div class="slide-inner">
+    <div class="eyebrow">Where Navtics fills the gap</div>
+    <div class="slide-title">Gaps no competitor fills — <em>Navtics owns them all</em></div>
+    <div class="gap-grid">
+      <div class="gap-card filled"><div class="gc-num">1</div><div class="gc-tag"><span class="tag tag-green">Navtics fills this</span></div><div class="gc-title">Quick commerce dark store forecasting</div><div class="gc-desc">Zero platforms globally forecast Blinkit, Zepto, Getir, GoPuff replenishment. Growing at 80-100% YoY with no solution.</div><div class="gc-who"><span class="gc-who-pill">Supply chain</span><span class="gc-who-pill">Sales</span></div></div>
+      <div class="gap-card filled"><div class="gc-num">2</div><div class="gc-tag"><span class="tag tag-green">Navtics fills this</span></div><div class="gc-title">3-channel unified view</div><div class="gc-desc">No platform unifies CPG + modern trade + quick commerce forecasting in one dashboard with one data model.</div><div class="gc-who"><span class="gc-who-pill">CFO</span><span class="gc-who-pill">All teams</span></div></div>
+      <div class="gap-card filled"><div class="gc-num">3</div><div class="gc-tag"><span class="tag tag-green">Navtics fills this</span></div><div class="gc-title">Real-time competitor intelligence</div><div class="gc-desc">Asper.ai has zero competitor data. o9 has basic promo data only. No platform shows what rivals are doing channel-by-channel in real time.</div><div class="gc-who"><span class="gc-who-pill">Sales</span><span class="gc-who-pill">Marketing</span></div></div>
+      <div class="gap-card filled"><div class="gc-num">4</div><div class="gc-tag"><span class="tag tag-green">Navtics fills this</span></div><div class="gc-title">Local festival & cultural AI</div><div class="gc-desc">Global models ignore Diwali, Ramadan, Chinese New Year, Navratri. Navtics builds local cultural demand calendars per market.</div><div class="gc-who"><span class="gc-who-pill">Marketing</span><span class="gc-who-pill">Supply</span></div></div>
+      <div class="gap-card filled"><div class="gc-num">5</div><div class="gc-tag"><span class="tag tag-green">Navtics fills this</span></div><div class="gc-title">Mid-market affordability</div><div class="gc-desc">Asper starts at $80K/year. o9 starts at $150K/year. Navtics Starter plan at $21K/year opens forecasting to 5,000+ unserved brands.</div><div class="gc-who"><span class="gc-who-pill">CFO</span><span class="gc-who-pill">All sizes</span></div></div>
+      <div class="gap-card filled"><div class="gc-num">6</div><div class="gc-tag"><span class="tag tag-green">Navtics fills this</span></div><div class="gc-title">Explainable AI — WHY behind forecast</div><div class="gc-desc">Both o9 and Asper are black-box. Navtics shows every driver behind every forecast — festival impact, competitor move, price change, weather. CFOs can justify to boards.</div><div class="gc-who"><span class="gc-who-pill">CFO</span><span class="gc-who-pill">Supply</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────── SLIDE 11: COMPETITOR COMPARE ──────── -->
+<div class="slide" id="s11">
+  <div class="slide-inner" style="padding-top:60px;padding-bottom:80px;">
+    <div class="eyebrow">Competitive positioning</div>
+    <div class="slide-title">Navtics vs <em>Asper.ai</em> vs <em>o9 Solutions</em></div>
+    <div class="cmp-table-wrap">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Asper.ai<br><span style="color:#FFFFFF;font-size:9px;font-weight:400;font-weight:700;color:#FFFFFF">$80K/yr · CPG only</span></th>
+            <th>o9 Solutions<br><span style="color:#FFFFFF;font-size:9px;font-weight:400;font-weight:700;color:#FFFFFF">$150K+/yr · 18 months</span></th>
+            <th class="navtics-th">Navtics<br><span style="color:var(--accent);font-size:9px;font-weight:400;">$21K/yr · 4–6 weeks</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="cat" colspan="4">Channel coverage</td></tr>
+          <tr><td>CPG / FMCG forecasting</td><td><span class="cwin">✓ Strong</span></td><td><span class="cwin">✓ Good</span></td><td class="navtics-td"><span class="cwin">✓ Strong</span></td></tr>
+          <tr><td>Modern trade channels</td><td><span class="cno">✗ None</span></td><td><span class="cpart">~ Partial</span></td><td class="navtics-td"><span class="cwin">✓ Full</span></td></tr>
+          <tr><td>Quick commerce (Blinkit, Getir, GoPuff)</td><td><span class="cno">✗ None</span></td><td><span class="cno">✗ None</span></td><td class="navtics-td"><span class="cwin">✓ Full</span></td></tr>
+          <tr><td>Global market coverage</td><td><span class="cpart">~ CPG brands only</span></td><td><span class="cwin">✓ 30+ verticals</span></td><td class="navtics-td"><span class="cwin">✓ All retail markets</span></td></tr>
+          <tr><td class="cat" colspan="4">Intelligence & accuracy</td></tr>
+          <tr><td>Real-time competitor intelligence</td><td><span class="cno">✗ Zero</span></td><td><span class="cpart">~ Basic RGM only</span></td><td class="navtics-td"><span class="cwin">✓ Full layer</span></td></tr>
+          <tr><td>Competitor OOS detection</td><td><span class="cno">✗ None</span></td><td><span class="cno">✗ None</span></td><td class="navtics-td"><span class="cwin">✓ Real-time alerts</span></td></tr>
+          <tr><td>Local festival / cultural AI</td><td><span class="cno">✗ None</span></td><td><span class="cno">✗ None</span></td><td class="navtics-td"><span class="cwin">✓ Per market</span></td></tr>
+          <tr><td>Explainable AI (why behind forecast)</td><td><span class="cno">✗ Black box</span></td><td><span class="cno">✗ Black box</span></td><td class="navtics-td"><span class="cwin">✓ Full reasoning</span></td></tr>
+          <tr><td class="cat" colspan="4">Commercial</td></tr>
+          <tr><td>Mid-market pricing</td><td><span class="cno">✗ Enterprise only</span></td><td><span class="cno">✗ Enterprise only</span></td><td class="navtics-td"><span class="cwin">✓ From $21K/yr</span></td></tr>
+          <tr><td>Deployment speed</td><td><span class="cwin">✓ 8 weeks</span></td><td><span class="cno">✗ 12–18 months</span></td><td class="navtics-td"><span class="cwin">✓ 4–6 weeks</span></td></tr>
+          <tr><td>4 persona dashboards</td><td><span class="cpart">~ 2 roles</span></td><td><span class="cpart">~ Complex UI</span></td><td class="navtics-td"><span class="cwin">✓ CFO/Supply/Sales/Mktg</span></td></tr>
+          <tr><td>Price elasticity per SKU per channel</td><td><span class="cno">✗ None</span></td><td><span class="cpart">~ Basic</span></td><td class="navtics-td"><span class="cwin">✓ Per SKU/channel</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ──────── SLIDE 12: CLOSING ──────── -->
+<div class="slide" id="s12">
+  <div class="bg-close"></div>
+  <div class="slide-inner">
+    <div class="eyebrow" style="justify-content:center;">Why now</div>
+    <div class="close-title">The window<br>is <em>open now.</em></div>
+    <p class="close-desc">Both competitors are sleeping on quick commerce, on India's mid-market, on global local-channel intelligence. The $32T global retail market has no platform like Navtics. That changes now.</p>
+    <div class="close-stats">
+      <div><div class="cs-val">$<span>32</span>T</div><div class="cs-lbl">Global retail TAM</div></div>
+      <div style="width:1px;background:rgba(255,255,255,0.06);"></div>
+      <div><div class="cs-val">5<span>K+</span></div><div class="cs-lbl">Brands unserved today</div></div>
+      <div style="width:1px;background:rgba(255,255,255,0.06);"></div>
+      <div><div class="cs-val">97<span>%</span></div><div class="cs-lbl">Forecast accuracy target</div></div>
+      <div style="width:1px;background:rgba(255,255,255,0.06);"></div>
+      <div><div class="cs-val"><span>0</span></div><div class="cs-lbl">Platforms with all 3 channels</div></div>
+    </div>
+    <p class="close-bottom">
+      <strong style="color:var(--accent3);font-size:15px;">CPG · Modern Trade · Quick Commerce</strong><br>
+      One platform, every market. Built for how the world actually sells in 2025 and beyond.
+    </p>
+  </div>
+</div>
+
+</div><!-- end deck -->
+
+<!-- NAVIGATION -->
+<div class="nav">
+  <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">←</button>
+  <div class="nav-dots" id="navDots"></div>
+  <div class="slide-counter" id="slideCounter">01/12</div>
+  <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">→</button>
+</div>
+
+<div class="key-hint">
+  <span class="key">←</span><span class="key">→</span> navigate &nbsp;|&nbsp; <span class="key">F</span> fullscreen
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const dotsContainer = document.getElementById('navDots');
+const counter = document.getElementById('slideCounter');
+let current = 0;
+
+// Auto-add scroll indicator to every slide
+slides.forEach(slide => {
+  const pip = document.createElement('div');
+  pip.className = 'scroll-hint-inner';
+  pip.innerHTML = '<div class="scroll-pip"><span class="scroll-arrow">↓</span>scroll</div>';
+  slide.appendChild(pip);
+
+  // Hide scroll pip when at bottom
+  slide.addEventListener('scroll', () => {
+    const atBottom = slide.scrollTop + slide.clientHeight >= slide.scrollHeight - 10;
+    pip.style.opacity = atBottom ? '0' : '1';
+    // Also show when content fits (no overflow)
+    if (slide.scrollHeight <= slide.clientHeight) pip.style.display = 'none';
+  });
+});
+
+// Build dots
+slides.forEach((_,i) => {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i===0?' active':'');
+  d.addEventListener('click', () => goTo(i));
+  dotsContainer.appendChild(d);
+});
+
+function goTo(n) {
+  const prev = current;
+  slides[prev].classList.remove('active');
+  slides[prev].classList.add('exit-up');
+  setTimeout(() => slides[prev].classList.remove('exit-up'), 500);
+
+  // Reset scroll position of previous slide
+  slides[prev].scrollTop = 0;
+
+  current = (n + slides.length) % slides.length;
+  slides[current].classList.add('active');
+  // Reset new slide scroll too
+  slides[current].scrollTop = 0;
+
+  document.querySelectorAll('.dot').forEach((d,i) => {
+    d.classList.toggle('active', i === current);
+  });
+
+  const num = String(current+1).padStart(2,'0');
+  const tot = String(slides.length).padStart(2,'0');
+  counter.textContent = num + '/' + tot;
+}
+
+function changeSlide(dir) { goTo(current + dir); }
+
+document.addEventListener('keydown', e => {
+  const slide = slides[current];
+  const atBottom = slide.scrollTop + slide.clientHeight >= slide.scrollHeight - 20;
+  const atTop = slide.scrollTop <= 10;
+
+  if (e.key === 'ArrowRight') { changeSlide(1); return; }
+  if (e.key === 'ArrowLeft') { changeSlide(-1); return; }
+
+  // ArrowDown scrolls within slide first, then goes to next slide when at bottom
+  if (e.key === 'ArrowDown') {
+    if (atBottom) { changeSlide(1); }
+    else { slide.scrollBy({ top: 120, behavior: 'smooth' }); }
+    e.preventDefault();
+    return;
+  }
+  // ArrowUp scrolls within slide first, then goes to prev slide when at top
+  if (e.key === 'ArrowUp') {
+    if (atTop) { changeSlide(-1); }
+    else { slide.scrollBy({ top: -120, behavior: 'smooth' }); }
+    e.preventDefault();
+    return;
+  }
+
+  if (e.key === 'f' || e.key === 'F') {
+    if(!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  }
+});
+
+// Touch support — swipe left/right changes slide, swipe up/down scrolls
+let touchX = 0, touchY = 0;
+document.addEventListener('touchstart', e => {
+  touchX = e.touches[0].clientX;
+  touchY = e.touches[0].clientY;
+});
+document.addEventListener('touchend', e => {
+  const dx = touchX - e.changedTouches[0].clientX;
+  const dy = touchY - e.changedTouches[0].clientY;
+  if(Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+    changeSlide(dx > 0 ? 1 : -1);
+  }
+});
+
+// Initial check for scroll pip visibility
+setTimeout(() => {
+  slides.forEach(slide => {
+    const pip = slide.querySelector('.scroll-hint-inner');
+    if (pip && slide.scrollHeight <= slide.clientHeight + 20) {
+      pip.style.display = 'none';
+    }
+  });
+}, 500);
+</script>
+</body>
+</html>
